@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Phishing Website Detector</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+    <div class="container">
+
+        <!-- Project Title -->
+        <h1>🔐 Phishing Website Detector</h1>
+
+        <p class="subtitle">
+            Detect potentially malicious URLs using Machine Learning
+        </p>
+
+        {% if error %}
+
+        <div class="error">
+            {{ error }}
+        </div>
+
+        {% endif %}
+        
+        <!-- URL Input Form -->
+        <form method="POST" action="/predict">
+
+            <label for="url">Enter Website URL</label>
+
+            <input
+                type="text"
+                id="url"
+                name="url"
+                placeholder="https://example.com"
+                required
+            >
+
+            <button type="submit">
+                🔍 Check Website
+            </button>
+
+        </form>
+
+
+        <!-- Detection Result -->
+        {% if result %}
+
+        <div class="result {{ result_class }}">
+
+            <h2>Detection Result</h2>
+
+            <p>
+                <strong>URL:</strong> {{ url }}
+            </p>
+
+            <p>
+                <strong>Result:</strong> {{ result }}
+            </p>
+
+            <p class="probability">
+                <strong>Phishing Probability:</strong>
+                {{ "%.2f"|format(phishing_probability * 100) }}%
+            </p>
+
+            <p class="probability">
+                <strong>Legitimate Probability:</strong>
+                {{ "%.2f"|format(legitimate_probability * 100) }}%
+            </p>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- Model Performance -->
+        <div class="performance">
+
+            <h2>Model Performance</h2>
+
+            <div class="metrics">
+
+                <div class="metric">
+                    <h3>Accuracy</h3>
+                    <p>{{ accuracy }}%</p>
+                </div>
+
+                <div class="metric">
+                    <h3>Precision</h3>
+                    <p>{{ precision }}%</p>
+                </div>
+
+                <div class="metric">
+                    <h3>Recall</h3>
+                    <p>{{ recall }}%</p>
+                </div>
+
+                <div class="metric">
+                    <h3>F1-Score</h3>
+                    <p>{{ f1_score }}%</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

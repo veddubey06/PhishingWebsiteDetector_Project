@@ -1,0 +1,129 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 600px;
+    margin: 70px auto;
+    background-color: white;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.subtitle{
+    text-align: center;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+label{
+    font-weight: bold;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    margin-bottom: 18px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    background-color: #222;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #444;
+}
+
+.result {
+    margin-top: 30px;
+    padding: 20px;
+    border-radius: 8px;
+    background-color: #f1f1f1;
+}
+
+.result h2 {
+    margin-top: 0;
+}
+
+.probability {
+    margin-top: 10px;
+}
+
+.result.phishing {
+    border-left: 6px solid #d32f2f;
+}
+
+.result.legitimate {
+    border-left: 6px solid #2e7d32;
+}
+
+.result.phishing h2 {
+    color: #d32f2f;
+}
+
+.result.legitimate h2 {
+    color: #2e7d32;
+}
+
+.performance {
+    margin-top: 30px;
+}
+
+.performance h2 {
+    text-align: center;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.metric {
+    text-align: center;
+    padding: 15px;
+    background-color: #f1f1f1;
+    border-radius: 8px;
+}
+
+.metric h3 {
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+.metric p {
+    margin: 0;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.error {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #ffebee;
+    border-left: 6px solid #d32f2f;
+    color: #c62828;
+    border-radius: 6px;
+    font-weight: bold;
+}
