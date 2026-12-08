@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080d18">
+  <meta name="theme-color" content="#f3f5f1">
   <title>PhishGuard | URL Safety Checker</title>
   <style>
     :root {
@@ -273,6 +273,83 @@
   .model-heading { flex-direction: column; }
 }
 
+
+    /* A quieter, more personal dashboard finish */
+    :root {
+      color-scheme: light;
+      --bg: #f3f5f1;
+      --panel: #ffffff;
+      --panel-soft: #f8faf7;
+      --border: #e1e7e0;
+      --text: #17251f;
+      --muted: #68776f;
+      --mint: #16765f;
+      --blue: #5574a2;
+      --red: #bd4b56;
+      --yellow: #986613;
+      --shadow: 0 18px 48px rgba(32, 54, 43, .08);
+    }
+    body {
+      background: linear-gradient(180deg, #eef3ed 0, var(--bg) 430px);
+      font-family: "Segoe UI", Inter, ui-sans-serif, system-ui, sans-serif;
+    }
+    header { border-color: #dce4dc; }
+    .brand { letter-spacing: -.025em; }
+    .brand-mark {
+      color: #fff; background: #1d493b; border-radius: 11px;
+      box-shadow: none;
+    }
+    .demo-badge, .status-badge { color: #56665e; border-color: #dce4dc; background: rgba(255,255,255,.55); }
+    .dot { box-shadow: none; }
+    main { padding-top: 70px; }
+    .eyebrow { color: #28755e; letter-spacing: .12em; }
+    h1 { color: #17251f; font-weight: 720; letter-spacing: -.06em; }
+    .hero p { color: #64736b; }
+    .scan-card { background: #fff; border-color: #dce5dd; border-radius: 15px; box-shadow: 0 12px 34px rgba(36, 61, 47, .08); }
+    .input-wrap { background: #f8faf7; border: 1px solid #e3e9e2; border-radius: 10px; }
+    .input-icon { color: #68776f; }
+    input { color: #17251f; }
+    input::placeholder { color: #87938c; }
+    input:focus-visible { outline: 0; }
+    .input-wrap:focus-within { border-color: #6b9b83; box-shadow: 0 0 0 3px rgba(38, 117, 88, .11); }
+    .scan-button { color: #fff; background: #1d644e; border-radius: 10px; }
+    .scan-button:hover { background: #174f3e; filter: none; }
+    .example { color: #43554b; background: rgba(255,255,255,.68); border-color: #dce4dc; }
+    .example:hover { border-color: #80a891; color: #1d644e; background: #fff; }
+    .notice { color: #65736b; }
+    .notice strong { color: #32463b; }
+    .result { background: #fff; border-color: #dce5dd; border-radius: 16px; box-shadow: var(--shadow); }
+    .result-box, .metric-card { background: #f8faf7; border-color: #e4e9e3; }
+    .result h2, .section-heading h2, .model-heading h2 { color: #1a2b22; }
+    .result-subtitle { color: #65736b; }
+    .verdict { color: #176a52; background: #e8f3ec; }
+    .verdict.warning { color: #81580e; background: #fbf2dc; }
+    .verdict.danger { color: #a83f4a; background: #fae9e9; }
+    .meter { background: #e4e9e3; }
+    .meter-fill { background: #238265; }
+    .signals li { color: #33473c; }
+    .signal-tag, .box-label, .score-caption { color: #6d7a72; }
+    .section-heading p, .card p, .tips p, .model-heading p { color: #68776f; }
+    .card, .model-panel { background: rgba(255,255,255,.8); border-color: #dfe6de; }
+    .card { border-radius: 13px; }
+    .card-icon { background: #edf3ee; }
+    .tips { background: #eaf1eb; border-color: #dce5dd; }
+    .tips h3, .card h3 { color: #25392e; }
+    .sample-label { color: #81580e; background: #fbf2dc; border-color: #eddfba; }
+    .metric-track { background: #e3e9e2; }
+    .metric-track span { background: #35846a; }
+    footer { border-color: #dce4dc; color: #718078; }
+    button:focus-visible { outline: 3px solid rgba(35, 130, 101, .4); outline-offset: 3px; }
+    @media (max-width: 700px) {
+      main { padding-top: 48px; }
+      .input-wrap { background: #f8faf7; }
+    }
+    @media (max-width: 420px) {
+      .shell { width: calc(100% - 24px); }
+      .status-badge { font-size: 11px; padding: 6px 8px; }
+      .result, .model-panel { padding: 16px; }
+      .signals li { align-items: flex-start; flex-direction: column; gap: 2px; }
+    }
   </style>
 </head>
 <body>
@@ -350,9 +427,7 @@
     </section>
 
     <section>
-      <div class="section-heading">
-        <div>
-            <section class="model-panel">
+      <section class="model-panel">
   <div class="model-heading">
     <div>
       <h2>Model Performance</h2>
@@ -392,6 +467,8 @@
     Update them using the evaluation results from your trained model.
   </p>
 </section>
+      <div class="section-heading">
+        <div>
           <h2>What this checker looks for</h2>
           <p>Common URL patterns that deserve a closer look.</p>
         </div>
@@ -588,3 +665,4 @@
   </script>
 </body>
 </html>
+
